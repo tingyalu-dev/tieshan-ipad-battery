@@ -1,8 +1,8 @@
 {
-  "_說明": "其他學校要改成自己的版本，只要改這個檔。改完推上 GitHub 就會自動套用。",
+  "_說明": "鐵山國小版。依 115學生平板分配表分車。Jamf 裡學生機叫 iPad01–iPad54（用 devices 列編號），老師機叫 Teacher01C 等（用 names 對應 55–60）。",
   "school": {
-    "shortName": "石門國小",
-    "fullName": "桃園市龍潭區石門國民小學",
+    "shortName": "鐵山國小",
+    "fullName": "鐵山國民小學",
     "team": "資訊組"
   },
   "thresholds": {
@@ -18,18 +18,116 @@
   },
   "utcOffsetHours": 8,
   "historyDays": 14,
-  "_carts說明": "依 Jamf「使用者名稱」或「裝置名稱」裡的代號分車。prefix 要出現在名稱開頭或前後有 - _，例如 STU3-12、SMES-STU3-12；最後一段數字會當成車上的格號。kind：student 會列入待檢查與推播，teacher 只顯示。",
   "carts": [
-    { "prefix": "STU1", "label": "1、2 年級車", "kind": "student" },
-    { "prefix": "STU3", "label": "3 年級車", "kind": "student" },
-    { "prefix": "STU4", "label": "4 年級車", "kind": "student" },
-    { "prefix": "STU5", "label": "5 年級車", "kind": "student" },
-    { "prefix": "STU6", "label": "6 年級車", "kind": "student" },
-    { "prefix": "STU7", "label": "第七車（2024 新增）", "kind": "student" },
-    { "prefix": "ENG1", "label": "英文 1 車", "kind": "student" },
-    { "prefix": "ENG2", "label": "英文 2 車", "kind": "student" },
-    { "prefix": "ENG3", "label": "英文 3 車", "kind": "student" },
-    { "prefix": "TEA", "label": "老師機", "kind": "teacher" }
+    {
+      "id": "G12",
+      "label": "一二年級共用車",
+      "kind": "student",
+      "devices": [
+        16,
+        17,
+        28,
+        29,
+        30,
+        31,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "G3",
+      "label": "三年級車",
+      "kind": "student",
+      "devices": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "id": "G4",
+      "label": "四年級車",
+      "kind": "student",
+      "devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        18,
+        44
+      ]
+    },
+    {
+      "id": "G5",
+      "label": "五年級車",
+      "kind": "student",
+      "devices": [
+        11,
+        12,
+        13,
+        15,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "G6",
+      "label": "六年級車",
+      "kind": "student",
+      "devices": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "AC",
+      "label": "教務處",
+      "kind": "student",
+      "devices": [
+        43
+      ]
+    },
+    {
+      "id": "TEA",
+      "label": "老師機（55–60）",
+      "kind": "teacher",
+      "names": {
+        "Teacher01C": 55,
+        "Teacher02D": 56,
+        "Teacher03D": 57,
+        "Teacher04A": 58,
+        "Teacher05B": 59,
+        "Teacher06B": 60
+      }
+    }
   ],
   "otherLabel": "其他"
 }

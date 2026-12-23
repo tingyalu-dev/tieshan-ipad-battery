@@ -49,7 +49,15 @@ def load_config(path=None):
     NIGHT_START = hm(CFG.get("night", {}).get("start", "00:00"))
     NIGHT_END = hm(CFG.get("night", {}).get("end", "07:30"))
     # 依 Jamf 使用者名稱（或裝置名稱）裡的代號分車
-    CARTS = [(c["prefix"].upper(), c["label"], c.get("kind", "student")) for c in CFG.get("carts", [])]
+    CARTS = [((c.get("prefix") or c.get("id") or c["label"]).upper(), c["label"], c.get("kind", "student")) for c in CFG.get("carts", [])]
+    # 鐵山國小版：車上的平板不是照連號排，改用 devices 列出每台車放哪幾號（裝置名稱結尾的數字，例如 ipad07 → 7）
+    global CART_NUMS
+    CART_NUMS = [(set(c["devices"]), (c.get("prefix") or c.get("id") or c["label"]).upper(), c["label"], c.get("kind", "student"))
+                 for c in CFG.get("carts", []) if c.get("devices")]
+    # 名稱不是 iPadNN 的平板（例如老師機 Teacher01C）用 names 對應到分配表上的編號
+    global NAME_MAP
+    NAME_MAP = {k.upper(): ((c.get("prefix") or c.get("id") or c["label"]).upper(), c["label"], c.get("kind", "student"), v)
+                for c in CFG.get("carts", []) for k, v in (c.get("names") or {}).items()}
     OTHER = CFG.get("otherLabel", "其他")
     return CFG
 
@@ -141,6 +149,15 @@ def iso(t):
 
 
 def classify(username: str, name: str):
+    # 先看裝置名稱結尾的編號在哪台車的 devices 名單裡（使用者名稱像 A1 也以數字結尾，所以不拿來比）
+    if (name or "").strip().upper() in NAME_MAP:
+        return NAME_MAP[name.strip().upper()]
+    m = re.search(r"(\d+)\s*$", (name or "").strip())
+    if m:
+        n = int(m.group(1))
+        for nums, cid, label, kind in CART_NUMS:
+            if n in nums:
+                return cid, label, kind, n
     for key in (username, name):
         key = (key or "").upper()
         for prefix, label, kind in CARTS:

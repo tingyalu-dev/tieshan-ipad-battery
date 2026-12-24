@@ -1,5 +1,5 @@
 {
-  "_說明": "鐵山國小版。依 115學生平板分配表分車。Jamf 裡學生機叫 iPad01–iPad54（用 devices 列編號），老師機叫 Teacher01C 等（用 names 對應 55–60）。",
+  "_說明": "鐵山國小版。依 12/24 平板分配表分車。Jamf 裡學生機叫 iPad01–iPad54（用 devices 列編號），教機叫 Teacher01C 等（用 names 對應 55–60，放在一二年級共用車和教務處）。",
   "school": {
     "shortName": "鐵山國小",
     "fullName": "鐵山國民小學",
@@ -32,7 +32,12 @@
         31,
         45,
         46
-      ]
+      ],
+      "names": {
+        "Teacher01C": 55,
+        "Teacher04A": 58,
+        "Teacher05B": 59
+      }
     },
     {
       "id": "G3",
@@ -113,18 +118,10 @@
       "kind": "student",
       "devices": [
         36
-      ]
-    },
-    {
-      "id": "TEA",
-      "label": "老師機（55–60）",
-      "kind": "teacher",
+      ],
       "names": {
-        "Teacher01C": 55,
         "Teacher02D": 56,
         "Teacher03D": 57,
-        "Teacher04A": 58,
-        "Teacher05B": 59,
         "Teacher06B": 60
       }
     }
